@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labo Photo Clear — Photographie & Vidéographie</title>
+<meta name="description" content="Labo Photo Clear : photographie, vidéographie, mariages et événements. Contactez-nous sur WhatsApp, par téléphone ou Instagram.">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Labo Photo Clear">
+<meta property="og:description" content="Photographie & vidéographie · Mariages & événements">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c; --panel:rgba(22,22,27,.72); --line:rgba(255,255,255,.08);
+    --gold:#d9ad45; --gold-hi:#f7dd8f; --gold-lo:#8d6a1d;
+    --teal:#3fd0dd; --text:#f4f1ea; --muted:#9c9aa3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden;
+  }
+  a{color:inherit}
+
+  /* ---------- background: teal contour waves like the card ---------- */
+  .waves{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+  .waves svg{position:absolute;width:520px;height:520px}
+  .waves .tl{top:-160px;left:-200px;animation:drift 14s ease-in-out infinite alternate}
+  .waves .br{bottom:-180px;right:-220px;transform:rotate(180deg);animation:drift2 16s ease-in-out infinite alternate}
+  .waves path{fill:none;stroke:var(--teal);stroke-width:1.4}
+  @keyframes drift{to{transform:translate(18px,14px) rotate(4deg)}}
+  @keyframes drift2{to{transform:rotate(184deg) translate(18px,14px)}}
+  .glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+  .glow.g1{background:rgba(217,173,69,.16);top:-120px;left:50%;transform:translateX(-50%)}
+  .glow.g2{background:rgba(63,208,221,.08);bottom:-140px;left:-120px}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  main{position:relative;z-index:2;max-width:440px;margin:0 auto;padding:44px 20px 36px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;margin-bottom:30px}
+  .aperture{display:block;width:64px;height:64px;margin:0 auto 10px;animation:spin 30s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .brand{position:relative;display:inline-block}
+  .brand small{position:absolute;top:2px;right:-6px;font-family:"Great Vibes",cursive;font-size:22px;color:var(--gold-hi);opacity:.9}
+  .script{
+    font-family:"Great Vibes",cursive;font-size:84px;line-height:1.05;padding:0 10px;
+    background:linear-gradient(100deg,var(--gold-lo) 0%,var(--gold) 25%,var(--gold-hi) 45%,var(--gold) 60%,var(--gold-lo) 100%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 5s ease-in-out infinite;
+  }
+  @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+  h1{font-size:14px;font-weight:600;letter-spacing:.42em;margin-top:2px;padding-left:.42em}
+  .tagline{margin-top:12px;color:var(--muted);font-size:13px;letter-spacing:.04em}
+  .divider{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:18px}
+  .divider span{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider span:last-child{transform:scaleX(-1)}
+  .divider i{width:6px;height:6px;transform:rotate(45deg);background:var(--teal)}
+
+  /* ---------- main CTA ---------- */
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:12px;width:100%;
+    text-decoration:none;font-weight:700;font-size:16px;letter-spacing:.02em;color:#1a1306;
+    padding:18px;border-radius:16px;margin-bottom:14px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,#b8862a);
+    box-shadow:0 10px 30px -8px rgba(217,173,69,.55);
+  }
+  .cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);
+    animation:sweep 3.6s ease-in-out infinite}
+  @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+  .cta svg{width:24px;height:24px;fill:#1a1306}
+
+  /* ---------- quick action row ---------- */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+  .quick a{
+    text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:7px;
+    padding:14px 4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px;color:var(--muted);font-weight:500;
+    transition:transform .15s,border-color .2s;
+  }
+  .quick a:hover{border-color:rgba(217,173,69,.5)}
+  .quick a:active{transform:scale(.95)}
+  .quick svg{width:22px;height:22px;fill:var(--gold)}
+
+  /* ---------- panels ---------- */
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .panel h2{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--gold);margin-bottom:14px}
+  .panel h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .row{
+    display:flex;align-items:center;gap:14px;text-decoration:none;padding:12px;margin:0 -8px;border-radius:14px;
+    transition:background .2s,transform .15s;
+  }
+  .row:hover{background:rgba(255,255,255,.04)}
+  .row:active{transform:scale(.98);background:rgba(255,255,255,.06)}
+  .row + .row{margin-top:2px}
+  .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex-shrink:0}
+  .ico svg{width:22px;height:22px;fill:#fff}
+  .wa{background:linear-gradient(135deg,#3ee07a,#1faa52)}
+  .ph{background:linear-gradient(135deg,var(--gold-hi),var(--gold-lo))}
+  .ml{background:linear-gradient(135deg,#6fe6ef,#1e9aa6)}
+  .ig{background:radial-gradient(circle at 30% 110%,#fdf497 0%,#fd5949 40%,#d6249f 65%,#285aeb 100%)}
+  .txt{flex:1;min-width:0}
+  .lbl{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .val{font-size:15px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+  .go{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;flex-shrink:0;transition:transform .2s,stroke .2s}
+  .row:hover .go{transform:translateX(3px);stroke:var(--gold)}
+
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .svc{padding:16px 12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line);text-align:center}
+  .svc svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+  .svc p{font-size:12.5px;font-weight:500;line-height:1.4}
+
+  .save{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;
+    padding:15px;border-radius:16px;border:1px solid rgba(63,208,221,.45);background:rgba(63,208,221,.06);
+    color:var(--teal);font:600 14px "Montserrat",sans-serif;letter-spacing:.03em;cursor:pointer;text-decoration:none;
+  }
+  .save svg{width:20px;height:20px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .save:active{transform:scale(.98)}
+
+  footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.12em;margin-top:26px;opacity:.7}
+
+  /* ---------- entrance animation ---------- */
+  .rise{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.54s}.d6{animation-delay:.66s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="waves" aria-hidden="true">
+  <svg class="tl" viewBox="0 0 520 520"><path d="M0 120 C120 100 160 220 260 200 S420 60 520 90"/><path d="M0 150 C120 130 170 250 270 230 S420 90 520 120"/><path d="M0 180 C120 160 180 280 280 260 S420 120 520 150"/><path d="M0 210 C120 190 190 310 290 290 S420 150 520 180"/><path d="M0 240 C120 220 200 340 300 320 S420 180 520 210"/></svg>
+  <svg class="br" viewBox="0 0 520 520"><path d="M0 120 C120 100 160 220 260 200 S420 60 520 90"/><path d="M0 150 C120 130 170 250 270 230 S420 90 520 120"/><path d="M0 180 C120 160 180 280 280 260 S420 120 520 150"/><path d="M0 210 C120 190 190 310 290 290 S420 150 520 180"/><path d="M0 240 C120 220 200 340 300 320 S420 180 520 210"/></svg>
+</div>
+<div class="grain"></div>
+
+<main>
+  <header class="hero">
+    <svg class="aperture rise d1" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dd8f"/><stop offset="1" stop-color="#8d6a1d"/></linearGradient></defs>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="url(#gg)" stroke-width="2"/>
+      <g fill="none" stroke="url(#gg)" stroke-width="2">
+        <path d="M50 4 L72 46"/><path d="M89.8 27 L62 64"/><path d="M89.8 73 L40 70"/>
+        <path d="M50 96 L28 54"/><path d="M10.2 73 L38 36"/><path d="M10.2 27 L60 30"/>
+      </g>
+    </svg>
+    <div class="brand rise d1"><small>Photo</small><div class="script">Clear</div></div>
+    <h1 class="rise d2">LABO PHOTO CLEAR</h1>
+    <p class="tagline rise d2">Photographie · Vidéographie · Événements</p>
+    <div class="divider rise d2"><span></span><i></i><span></span></div>
+  </header>
+
+  <a class="cta rise d3" href="https://wa.me/212769960256?text=Bonjour%20Labo%20Photo%20Clear%2C%20je%20souhaite%20avoir%20plus%20d%27informations." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+    Réserver sur WhatsApp
+  </a>
+
+  <nav class="quick rise d3" aria-label="Actions rapides">
+    <a href="tel:+212661797982"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Appeler</a>
+    <a href="https://wa.me/212769960256" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+    <a href="https://www.instagram.com/labo_clear_photo_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg>Instagram</a>
+    <a href="mailto:labophotoclear@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
+  </nav>
+
+  <section class="panel rise d4">
+    <h2>NOS CONTACTS</h2>
+
+    <a class="row" href="https://wa.me/212769960256" target="_blank" rel="noopener">
+      <span class="ico wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></span>
+      <span class="txt"><span class="lbl">WhatsApp</span><div class="val">+212 7 69 96 02 56</div></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="row" href="tel:+212661797982">
+      <span class="ico ph"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span>
+      <span class="txt"><span class="lbl">Mobile</span><div class="val">06 61 79 79 82</div></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="row" href="tel:+212522602723">
+      <span class="ico ph"><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.3 0-2.5-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1A11.4 11.4 0 0 1 8.5 4c0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1a17 17 0 0 0 17 17c.6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1zM19 12h2a9 9 0 0 0-9-9v2a7 7 0 0 1 7 7zm-4 0h2a5 5 0 0 0-5-5v2a3 3 0 0 1 3 3z"/></svg></span>
+      <span class="txt"><span class="lbl">Fixe</span><div class="val">05 22 60 27 23</div></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="row" href="mailto:labophotoclear@gmail.com">
+      <span class="ico ml"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+      <span class="txt"><span class="lbl">Email</span><div class="val">labophotoclear@gmail.com</div></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="row" href="https://www.instagram.com/labo_clear_photo_/" target="_blank" rel="noopener">
+      <span class="ico ig"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/></svg></span>
+      <span class="txt"><span class="lbl">Instagram</span><div class="val">@labo_clear_photo_</div></span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section class="panel rise d5">
+    <h2>NOS SERVICES</h2>
+    <div class="services">
+      <div class="svc">
+        <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <p>Photographie &amp; vidéographie</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M17 4l1-2M19.5 6.5l2-1"/></svg>
+        <p>Photographe professionnel</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 3l2 3 2-3"/></svg>
+        <p>Mariages &amp; événements</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+        <p>Couverture complète en haute qualité</p>
+      </div>
+    </div>
+  </section>
+
+  <a class="save rise d6" id="save" href="#" download="Labo-Photo-Clear.vcf">
+    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    Enregistrer le contact
+  </a>
+
+  <footer>© LABO PHOTO CLEAR</footer>
+</main>
+
+<script>
+  // Builds a contact card (vCard) the visitor can save to their phone.
+  (function(){
+    var v = [
+      "BEGIN:VCARD","VERSION:3.0",
+      "N:;Labo Photo Clear;;;","FN:Labo Photo Clear","ORG:Labo Photo Clear",
+      "TEL;TYPE=CELL:+212661797982",
+      "TEL;TYPE=CELL,WHATSAPP:+212769960256",
+      "TEL;TYPE=WORK:+212522602723",
+      "EMAIL:labophotoclear@gmail.com",
+      "URL:https://www.instagram.com/labo_clear_photo_/",
+      "NOTE:Photographie & vidéographie - Mariages & événements",
+      "END:VCARD"
+    ].join("\r\n");
+    var a = document.getElementById("save");
+    try {
+      a.href = URL.createObjectURL(new Blob([v], {type:"text/vcard;charset=utf-8"}));
+    } catch(e) {
+      a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
+    }
+  })();
+</script>
+</body>
+</html>
